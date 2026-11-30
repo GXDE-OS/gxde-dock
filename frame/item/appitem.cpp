@@ -754,6 +754,22 @@ QPoint AppItem::appIconPosition() const
     return QPoint(iconX, iconY);
 }
 
+void AppItem::clearWindowState()
+{
+    // daemon 已消失，不能再同步调用它的 D-Bus 接口（会阻塞 UI）；
+    // 只清理本地窗口状态，让运行指示与高亮立即消失。
+    m_active = false;
+    m_windowInfos.clear();
+    if (m_windowSplit) {
+        for (auto it = m_knownWindows.begin(); it != m_knownWindows.end(); ) {
+            const quint32 closedId = *it;
+            it = m_knownWindows.erase(it);
+            emit windowClosed(closedId);
+        }
+    }
+    update();
+}
+
 void AppItem::updateWindowInfos(const WindowInfoMap &info)
 {
     if (m_windowSplit)

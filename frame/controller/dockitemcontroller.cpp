@@ -38,8 +38,10 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QDBusObjectPath>
+#include <QDBusServiceWatcher>
 #include <QSet>
 #include <QSettings>
+#include <QTimer>
 
 QHash<QScreen *, DockItemController *> DockItemController::INSTANCES;
 
@@ -621,6 +623,30 @@ QDBusConnection::sessionBus(), this)),
     connect(m_appInter, &DBusDock::EntryRemoved, this, static_cast<void (DockItemController::*)(const QString &)>(&DockItemController::appItemRemoved), Qt::QueuedConnection);
     connect(m_appInter, &DBusDock::EntriesChanged, this, &DockItemController::syncAppItems, Qt::QueuedConnection);
     connect(m_appInter, &DBusDock::ServiceRestarted, this, &DockItemController::reloadAppItems);
+
+    // dock daemon 是 D-Bus 按需启动、也可能被 daemon-manager 重启。
+    // 它一旦消失，接口对象不会再收到任何窗口更新，图标会一直停留在
+    // 旧状态（看起来“已打开”，点击却无法激活）。这里监听服务 owner
+    // 变化：消失时清空窗口状态，重新出现时刷新属性并重建条目。
+    m_daemonWatcher = new QDBusServiceWatcher(dockDBusService(),
+        QDBusConnection::sessionBus(),
+        QDBusServiceWatcher::WatchForOwnerChange, this);
+    connect(m_daemonWatcher, &QDBusServiceWatcher::serviceUnregistered,
+        this, &DockItemController::onDaemonUnregistered);
+    connect(m_daemonWatcher, &QDBusServiceWatcher::serviceRegistered,
+        this, &DockItemController::onDaemonRegistered);
+
+    m_daemonResyncTimer = new QTimer(this);
+    m_daemonResyncTimer->setSingleShot(true);
+    m_daemonResyncTimer->setInterval(500);
+    connect(m_daemonResyncTimer, &QTimer::timeout, this, [this] {
+        if (m_appInter)
+            m_appInter->getAllProperties();
+        reloadAppItems();
+    });
+    // daemon 完成初始化后会发该信号；与 owner 变化触发的事件去重
+    connect(m_appInter, &DBusDock::ServiceStarted,
+        this, &DockItemController::onDaemonRegistered);
     // 不合并图标开关变更后立即重建图标，无需重启任务栏
     connect(m_appInter, &DBusDock::WindowSplitChanged, this, [this](bool split) {
         qInfo() << "(Dock) WindowSplit changed to" << split << ", reloading app items...";
@@ -1043,6 +1069,24 @@ void DockItemController::onPrepareForSleep(bool active)
     // 唤醒后窗口/条目需要重新枚举。延迟一段时间等待后端 daemon
     // 完成窗口重枚举后再重载，避免拉到休眠前的快照。
     QTimer::singleShot(2000, this, &DockItemController::reloadAppItems);
+}
+
+void DockItemController::onDaemonUnregistered()
+{
+    qWarning() << "(Dock) dock daemon disappeared, clearing stale window state";
+    for (const QPointer<DockItem> &item : m_itemList) {
+        AppItem *app = qobject_cast<AppItem *>(item.data());
+        if (app)
+            app->clearWindowState();
+    }
+}
+
+void DockItemController::onDaemonRegistered()
+{
+    qInfo() << "(Dock) dock daemon available, resyncing app items";
+    // 名字出现时 daemon 可能还没导出 entry；防抖后统一刷新一次。
+    if (m_daemonResyncTimer)
+        m_daemonResyncTimer->start();
 }
 
 void DockItemController::sortPluginItems() {

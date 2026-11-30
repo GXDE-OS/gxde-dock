@@ -41,6 +41,8 @@
 using DBusDock = DockDaemonInterface;
 
 class QScreen;
+class QTimer;
+class QDBusServiceWatcher;
 
 class DockItemController : public QObject
 {
@@ -120,6 +122,9 @@ private slots:
     // 系统休眠唤醒后主动重新同步窗口/条目，修复休眠后状态错乱
     void connectToLoginManager();
     void onPrepareForSleep(bool active);
+    // dock daemon 消失/重新出现：清理旧窗口状态或重新同步条目
+    void onDaemonUnregistered();
+    void onDaemonRegistered();
     // 不合并图标模式下条目窗口列表变化
     void onSplitWindowAppeared(const quint32 winId);
     void onSplitWindowClosed(const quint32 winId);
@@ -128,6 +133,8 @@ private slots:
 private:
     QScreen *m_screen;
     QTimer *m_updatePluginsOrderTimer;
+    QTimer *m_daemonResyncTimer = nullptr;
+    QDBusServiceWatcher *m_daemonWatcher = nullptr;
     DBusDock *m_appInter;
     DockPluginsController *m_pluginsInter;
     StretchItem *m_placeholderItem;

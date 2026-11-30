@@ -183,6 +183,7 @@ Q_SIGNALS:  // SIGNALS
     void EntryRemoved(const QString& entryId);
     void PluginSettingsSynced();
     void ServiceRestarted();
+    void ServiceStarted();
 
     // properties
     void DisplayModeChanged(int value) const;

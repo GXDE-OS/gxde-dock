@@ -1,3 +1,12 @@
+gxde-dock (6.0.46) UNRELEASED; urgency=medium
+
+  [ shenmo ]
+  * 修复 dock daemon 消失或重启后任务栏窗口状态不更新的问题：监听 daemon
+    的 D-Bus owner 变化，daemon 消失时清空图标的运行状态，重新出现时刷新
+    属性并重建应用条目，避免图标长期显示“已打开”但点击无法激活
+
+ -- shenmo <shenmo@spark-app.store>  Mon, 30 Nov 2026 20:40:00 +0800
+
 gxde-dock (6.0.45) UNRELEASED; urgency=medium
 
   [ shenmo ]

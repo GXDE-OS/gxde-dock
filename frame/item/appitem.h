@@ -58,6 +58,9 @@ public:
     quint32 windowId() const { return m_windowId; }
     const WindowInfoMap &windowInfos() const { return m_windowInfos; }
 
+    // dock daemon 不可用时清空窗口状态，避免图标继续显示“正在运行”
+    void clearWindowState();
+
     // 用于最小化动画：取条目对应应用的 desktop file 基名作为 app_id，
     // 以匹配合成器 toplevel 的 app_id。注意 AppItem::appId() 返回的是 Dock
     // 内部条目序号，不能用于此匹配。
