@@ -71,6 +71,8 @@ private:
     void loadIndicator();
     bool isSystemTrayItem(const QString &itemKey);
     QString itemKeyOfTrayWidget(AbstractTrayWidget *trayWidget);
+    bool hasXEmbedTrayFor(const QString &sniServicePath) const;
+    void removeDuplicateSNITray(quint32 winId);
 
 private slots:
     void initXEmbed();

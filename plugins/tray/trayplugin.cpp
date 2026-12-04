@@ -41,6 +41,39 @@
 
 using org::kde::StatusNotifierWatcher;
 
+namespace {
+
+QString normalizeTrayAppName(const QString &name)
+{
+    QString normalized;
+    for (const QChar &ch : name) {
+        if (ch.isLetterOrNumber())
+            normalized.append(ch.toLower());
+    }
+    return normalized;
+}
+
+bool isSameTrayApp(const QString &sniName, const QString &xembedName)
+{
+    const QString lhs = normalizeTrayAppName(sniName);
+    const QString rhs = normalizeTrayAppName(xembedName);
+    if (lhs.isEmpty() || rhs.isEmpty())
+        return false;
+    if (lhs == rhs)
+        return true;
+    // 太短的名称用包含匹配容易误判，只对足够长的名称做包含匹配
+    if (lhs.size() < 4 || rhs.size() < 4)
+        return false;
+    return lhs.contains(rhs) || rhs.contains(lhs);
+}
+
+QString sniAppName(const QString &sniServicePath)
+{
+    return sniServicePath.section('/', -1);
+}
+
+} // namespace
+
 TrayPlugin::TrayPlugin(QObject *parent)
     : QObject(parent)
 {
@@ -381,14 +414,21 @@ void TrayPlugin::xembedItemsChanged()
         trayKeyList << XEmbedTrayWidget::toXEmbedKey(winid);
     }
 
+    bool xembedTrayRemoved = false;
     for (auto tray : m_trayMap.keys()) {
         if (!trayKeyList.contains(tray) && XEmbedTrayWidget::isXEmbedKey(tray)) {
             trayRemoved(tray);
+            xembedTrayRemoved = true;
         }
     }
 
     for (int i = 0; i < trayKeyList.size(); ++i) {
         trayXEmbedAdded(trayKeyList.at(i), winidList.at(i));
+    }
+
+    // XEmbed 图标消失后，之前被去重屏蔽的 SNI 图标需要重新出现
+    if (xembedTrayRemoved) {
+        m_refreshSNIItemsTimer->start();
     }
 }
 
@@ -421,6 +461,9 @@ void TrayPlugin::trayXEmbedAdded(const QString &itemKey, quint32 winId)
         return;
     }
 
+    // SNI 项可能先于 XEmbed 窗口出现，此时移除重复的那一个
+    removeDuplicateSNITray(winId);
+
     AbstractTrayWidget *trayWidget = new XEmbedTrayWidget(winId);
     addTrayWidget(itemKey, trayWidget);
 }
@@ -431,11 +474,12 @@ void TrayPlugin::traySNIAdded(const QString &itemKey, const QString &sniServiceP
         return;
     }
 
-    if (m_trayInter && sniServicePath.contains("/org/ayatana/NotificationItem/")) {
-        // 参考：https://github.com/linuxdeepin/gxde-dock/commit/00d0f13c1abc2f49bda745d0cc1025a43cd1043c
-        // fix: duplicate tray for some app
-        // some gtk apps use libayatana-appindicator create tray will create xembed and sni duplicate tray
-        // When XEmbed is available, hide the duplicate SNI created by ayatana-appindicator.
+    // 参考：https://github.com/linuxdeepin/gxde-dock/commit/00d0f13c1abc2f49bda745d0cc1025a43cd1043c
+    // fix: duplicate tray for some app
+    // some gtk apps use libayatana-appindicator create tray will create xembed and sni duplicate tray.
+    // 只在该应用确实同时提供了 XEmbed 托盘时才屏蔽 SNI，避免 Steam 这类仅提供 SNI 的
+    // ayatana-appindicator 应用完全没有托盘图标。
+    if (sniServicePath.contains("/org/ayatana/NotificationItem/") && hasXEmbedTrayFor(sniServicePath)) {
         return;
     }
 
@@ -451,6 +495,52 @@ void TrayPlugin::traySNIAdded(const QString &itemKey, const QString &sniServiceP
     }
 
     connect(trayWidget, &SNITrayWidget::statusChanged, this, &TrayPlugin::onSNIItemStatusChanged);
+}
+
+bool TrayPlugin::hasXEmbedTrayFor(const QString &sniServicePath) const
+{
+    if (!m_trayInter) {
+        return false;
+    }
+
+    const QString appName = sniAppName(sniServicePath);
+    const TrayList winIds = m_trayInter->trayIcons();
+    for (quint32 winId : winIds) {
+        const QString xembedAppName = XEmbedTrayWidget::getWindowProperty(winId, "WM_CLASS");
+        if (isSameTrayApp(appName, xembedAppName)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void TrayPlugin::removeDuplicateSNITray(quint32 winId)
+{
+    const QString xembedAppName = XEmbedTrayWidget::getWindowProperty(winId, "WM_CLASS");
+    if (xembedAppName.isEmpty()) {
+        return;
+    }
+
+    for (auto it = m_trayMap.cbegin(); it != m_trayMap.cend();) {
+        const QString key = it.key();
+        if (SNITrayWidget::isSNIKey(key) && isSameTrayApp(sniAppName(key.mid(4)), xembedAppName)) {
+            ++it;
+            trayRemoved(key);
+        } else {
+            ++it;
+        }
+    }
+
+    for (auto it = m_passiveSNITrayMap.cbegin(); it != m_passiveSNITrayMap.cend();) {
+        if (isSameTrayApp(sniAppName(it.key().mid(4)), xembedAppName)) {
+            SNITrayWidget *widget = it.value();
+            it = m_passiveSNITrayMap.erase(it);
+            widget->deleteLater();
+        } else {
+            ++it;
+        }
+    }
 }
 
 void TrayPlugin::trayIndicatorAdded(const QString &itemKey, const QString &indicatorName)
