@@ -40,7 +40,6 @@
 #include <xcb/xcb_image.h>
 
 #include "../../frame/util/x11helper.h"
-#include <QDateTime>
 
 #define NORMAL_WINDOW_PROP_NAME "WM_CLASS"
 #define WINE_WINDOW_PROP_NAME "__wine_prefix"
@@ -296,14 +295,6 @@ void XEmbedTrayWidget::wrapWindow()
 
     xcb_flush(c);
 
-    // 通过xcb获取window属性，判断该window是否处理button press事件
-    // 当window不关注button press等事件时，使用xtest extension
-    auto windowAttributesCookie = xcb_get_window_attributes(c, m_windowId);
-    QScopedPointer<xcb_get_window_attributes_reply_t, QScopedPointerPodDeleter> windowAttributes(xcb_get_window_attributes_reply(c, windowAttributesCookie, nullptr));
-    if (windowAttributes && !(windowAttributes->all_event_masks & XCB_EVENT_MASK_BUTTON_PRESS)) {
-        m_injectMode = XTest;
-    }
-
 //    setWindowOnTop(false);
     setWindowOnTop(true);
     setX11PassMouseEvent(true);
@@ -320,31 +311,10 @@ void XEmbedTrayWidget::sendHoverEvent()
     configContainerPosition();
     setX11PassMouseEvent(false);
     setWindowOnTop(true);
-    XTestFakeMotionEvent(x11Display(), 0, p.x(), p.y(), CurrentTime);
-    XFlush(x11Display());
     Display *display = x11Display();
     if (display) {
-        if (m_injectMode == XTest) {
-            // fake enter event
-            XTestFakeMotionEvent(display, 0, p.x(), p.y(), CurrentTime);
-            XFlush(display);
-        } else {
-            // 发送 montion notify event到client，实现hover事件
-            auto c = x11Connection();
-            xcb_motion_notify_event_t* event = new xcb_motion_notify_event_t;
-            memset(event, 0x00, sizeof(xcb_button_press_event_t));
-            event->response_type = XCB_MOTION_NOTIFY;
-            event->event = m_windowId;
-            event->same_screen = 1;
-            event->root = DefaultRootWindow(x11Display());
-            event->time = 0;
-            event->root_x = p.x();
-            event->root_y = p.y();
-            event->child = 0;
-            event->state = 0;
-            xcb_send_event(c, false, m_windowId, XCB_EVENT_MASK_POINTER_MOTION, (char*)event);
-            delete event;
-        }
+        XTestFakeMotionEvent(display, 0, p.x(), p.y(), CurrentTime);
+        XFlush(display);
     }
     QTimer::singleShot(100, this, [=] { setX11PassMouseEvent(true); });
 }
@@ -379,66 +349,26 @@ void XEmbedTrayWidget::sendClick(uint8_t mouseButton, int x, int y)
 
     m_sendHoverEvent->stop();
 
-    auto c = x11Connection();
-    if (!c) {
-        qWarning() << "x11Connection() is " << c;
-        return;
-    }
-
     const QPoint p(rawXPosition(QPoint(x, y)));
     configContainerPosition();
     setX11PassMouseEvent(false);
     setWindowOnTop(true);
 
     Display *display = x11Display();
-
-    if (m_injectMode == XTest) {
-        XTestFakeMotionEvent(display, 0, p.x(), p.y(), CurrentTime);
-        XFlush(display);
-        XTestFakeButtonEvent(display, mouseButton, true, CurrentTime);
-        XFlush(display);
-        XTestFakeButtonEvent(display, mouseButton, false, CurrentTime);
-        XFlush(display);
-    } else {
-        // press event
-        xcb_button_press_event_t *pressEvent = new xcb_button_press_event_t;
-        memset(pressEvent, 0x00, sizeof(xcb_button_press_event_t));
-        pressEvent->response_type = XCB_BUTTON_PRESS;
-        pressEvent->event = m_windowId;
-        pressEvent->same_screen = 1;
-        pressEvent->root = DefaultRootWindow(x11Display());
-        pressEvent->time = 0;
-        pressEvent->root_x = x;
-        pressEvent->root_y = y;
-        pressEvent->child = 0;
-        pressEvent->state = 0;
-        pressEvent->detail = mouseButton;
-        xcb_send_event(c, false, m_windowId, XCB_EVENT_MASK_BUTTON_PRESS, (char*)pressEvent);
-        delete pressEvent;
-
-        // release event
-        xcb_button_release_event_t *releaseEvent = new xcb_button_release_event_t;
-        memset(releaseEvent, 0x00, sizeof(xcb_button_release_event_t));
-        releaseEvent->response_type = XCB_BUTTON_RELEASE;
-        releaseEvent->event = m_windowId;
-        releaseEvent->same_screen = 1;
-        releaseEvent->root = DefaultRootWindow(x11Display());
-        releaseEvent->time = QDateTime::currentMSecsSinceEpoch();
-        releaseEvent->root_x = x;
-        releaseEvent->root_y = y;
-        releaseEvent->child = 0;
-        releaseEvent->state = 0;
-        releaseEvent->detail = mouseButton;
-        xcb_send_event(c, false, m_windowId, XCB_EVENT_MASK_BUTTON_RELEASE, (char*)releaseEvent);
-        delete releaseEvent;
+    if (!display) {
+        QTimer::singleShot(100, this, [=] { setX11PassMouseEvent(true); });
+        return;
     }
 
-    XTestFakeMotionEvent(x11Display(), 0, p.x(), p.y(), CurrentTime);
-    XFlush(x11Display());
-    XTestFakeButtonEvent(x11Display(), mouseButton, true, CurrentTime);
-    XFlush(x11Display());
-    XTestFakeButtonEvent(x11Display(), mouseButton, false, CurrentTime);
-    XFlush(x11Display());
+    // 只注入一次真实的 press/release。之前在 xcb_send_event 之后还会无条件
+    // 再发一遍 XTest 点击，客户端会收到两次右键，菜单刚弹出就被第二次点击关掉，
+    // 表现为右键菜单很难触发。
+    XTestFakeMotionEvent(display, 0, p.x(), p.y(), CurrentTime);
+    XFlush(display);
+    XTestFakeButtonEvent(display, mouseButton, true, CurrentTime);
+    XFlush(display);
+    XTestFakeButtonEvent(display, mouseButton, false, CurrentTime);
+    XFlush(display);
     QTimer::singleShot(100, this, [=] { setX11PassMouseEvent(true); });
 }
 
