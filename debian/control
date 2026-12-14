@@ -26,6 +26,7 @@ Build-Depends: debhelper (>= 8.0.0),
  libdframeworkdbus-qt6-dev,
  liblayershellqtinterface-dev,
  libwayland-dev,
+ libpulse-dev,
  clang [mips64el]
 Standards-Version: 3.9.8
 Homepage: https://www.gxde.top/

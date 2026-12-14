@@ -1,4 +1,4 @@
-gxde-dock (6.0.47) UNRELEASED; urgency=medium
+gxde-dock (6.0.48) UNRELEASED; urgency=medium
 
   [ shenmo ]
   * 修复 dock daemon 消失或重启后任务栏窗口状态不更新的问题：监听 daemon
@@ -8,8 +8,9 @@ gxde-dock (6.0.47) UNRELEASED; urgency=medium
   [ gfdgd_xi ]
   * fix: 修复tray托盘右键菜单触发不稳定的问题
   * fix: 修复部分程序图标托盘无法正常显示的问题（如steam）
+  * build: 添加编译依赖 libpulse-dev
 
- -- gfdgd_xi <3025613752@qq.com>  Fri, 04 Dec 2026 17:39:14 +0800
+ -- gfdgd_xi <3025613752@qq.com>  Mon, 14 Dec 2026 15:44:17 +0800
 
 gxde-dock (6.0.45) UNRELEASED; urgency=medium
 
