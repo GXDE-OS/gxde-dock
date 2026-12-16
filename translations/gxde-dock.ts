@@ -40,6 +40,14 @@
         <translation>24 Hour Time</translation>
     </message>
     <message>
+        <source>Hide Seconds</source>
+        <translation>Hide Seconds</translation>
+    </message>
+    <message>
+        <source>Show Seconds</source>
+        <translation>Show Seconds</translation>
+    </message>
+    <message>
         <source>Time Settings</source>
         <translation>Time Settings</translation>
     </message>

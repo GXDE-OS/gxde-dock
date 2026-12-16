@@ -111,6 +111,16 @@
         <translation>24小时制</translation>
     </message>
     <message>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="175"/>
+        <source>Hide Seconds</source>
+        <translation>隐藏秒</translation>
+    </message>
+    <message>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="177"/>
+        <source>Show Seconds</source>
+        <translation>显示秒</translation>
+    </message>
+    <message>
         <location filename="../plugins/datetime/datetimeplugin.cpp" line="163"/>
         <source>Time Settings</source>
         <translation>时间设置</translation>
@@ -763,6 +773,16 @@
         <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="141"/>
         <source>24 Hour Time</source>
         <translation>24小时制</translation>
+    </message>
+    <message>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="150"/>
+        <source>Hide Seconds</source>
+        <translation>隐藏秒</translation>
+    </message>
+    <message>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="152"/>
+        <source>Show Seconds</source>
+        <translation>显示秒</translation>
     </message>
     <message>
         <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="147"/>

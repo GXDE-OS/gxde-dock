@@ -24,9 +24,11 @@
 #include <DDBusSender>
 #include <QLabel>
 #include <QDebug>
+#include <QTime>
 
 #define PLUGIN_STATE_KEY "enable"
 #define TIME_FORMAT_KEY "24HourFormat"
+#define SHOW_SECONDS_KEY "ShowSeconds"
 
 DatetimePlugin::DatetimePlugin(QObject *parent)
     : QObject(parent)
@@ -76,14 +78,20 @@ void DatetimePlugin::loadPlugin()
     m_dateTipsLabel->setObjectName("datetime");
 
     m_refershTimer->setInterval(1000);
-    m_refershTimer->start();
 
     m_centralWidget = new DatetimeWidget;
     m_centralWidget->set24HourFormat(m_proxyInter->getValue(this, TIME_FORMAT_KEY, true).toBool());
+    m_centralWidget->setShowSeconds(displayMode() != Dock::Fashion
+        && m_proxyInter->getValue(this, SHOW_SECONDS_KEY, false).toBool());
 
     connect(m_centralWidget, &DatetimeWidget::requestUpdateGeometry, [this] { m_proxyInter->itemUpdate(this, pluginName()); });
 
     connect(m_refershTimer, &QTimer::timeout, this, &DatetimePlugin::updateCurrentTimeString);
+    // 开启显示秒时按整秒刷新，避免秒数跳变与系统时钟错位
+    QTimer::singleShot(1000 - QTime::currentTime().msec(), this, [this] {
+        updateCurrentTimeString();
+        m_refershTimer->start();
+    });
     m_proxyInter->itemAdded(this, pluginName());
 }
 
@@ -146,8 +154,9 @@ const QString DatetimePlugin::itemContextMenu(const QString &itemKey)
 {
     Q_UNUSED(itemKey);
 
+    const Dock::DisplayMode mode = displayMode();
     QList<QVariant> items;
-    items.reserve(1);
+    items.reserve(mode == Dock::Fashion ? 2 : 3);
 
     QMap<QString, QVariant> settings;
     settings["itemId"] = "settings";
@@ -157,6 +166,18 @@ const QString DatetimePlugin::itemContextMenu(const QString &itemKey)
         settings["itemText"] = tr("24 Hour Time");
     settings["isActive"] = true;
     items.push_back(settings);
+
+    // 时尚模式使用图标显示时间，不提供显示秒的选项
+    if (mode != Dock::Fashion) {
+        QMap<QString, QVariant> seconds;
+        seconds["itemId"] = "seconds";
+        if (m_centralWidget->isShowSeconds())
+            seconds["itemText"] = tr("Hide Seconds");
+        else
+            seconds["itemText"] = tr("Show Seconds");
+        seconds["isActive"] = true;
+        items.push_back(seconds);
+    }
 
     QMap<QString, QVariant> open;
     open["itemId"] = "open";
@@ -185,6 +206,11 @@ void DatetimePlugin::invokedMenuItem(const QString &itemKey, const QString &menu
             .method(QString("ShowModule"))
             .arg(QString("datetime"))
             .call();
+    } else if (menuId == "seconds" && displayMode() != Dock::Fashion) {
+        const bool value = m_proxyInter->getValue(this, SHOW_SECONDS_KEY, false).toBool();
+        m_proxyInter->saveValue(this, SHOW_SECONDS_KEY, !value);
+        m_centralWidget->setShowSeconds(!value);
+        updateCurrentTimeString();
     } else {
         const bool value = m_proxyInter->getValue(this, TIME_FORMAT_KEY, true).toBool();
         m_proxyInter->saveValue(this, TIME_FORMAT_KEY, !value);
@@ -196,6 +222,8 @@ void DatetimePlugin::pluginSettingsChanged()
 {
     if (m_centralWidget) {
         m_centralWidget->set24HourFormat(m_proxyInter->getValue(this, TIME_FORMAT_KEY, true).toBool());
+        m_centralWidget->setShowSeconds(displayMode() != Dock::Fashion
+            && m_proxyInter->getValue(this, SHOW_SECONDS_KEY, false).toBool());
     }
 
     refreshPluginItemsVisible();
@@ -210,7 +238,8 @@ void DatetimePlugin::updateCurrentTimeString()
     else
         m_dateTipsLabel->setText(currentDateTime.date().toString(QLocale().dateFormat(QLocale::LongFormat)) + currentDateTime.toString(" hh:mm:ss A"));
 
-    const QString currentString = currentDateTime.toString("mm");
+    const bool showSeconds = displayMode() != Dock::Fashion && m_centralWidget->isShowSeconds();
+    const QString currentString = currentDateTime.toString(showSeconds ? "mm:ss" : "mm");
 
     if (currentString == m_currentTimeString)
         return;

@@ -19,6 +19,7 @@ public:
     explicit V23DatetimeWidget(QWidget *parent = nullptr);
 
     bool is24HourFormat() const { return m_24HourFormat; }
+    bool isShowSeconds() const { return m_showSeconds; }
     // refresh the text; emits requestUpdateGeometry when the size changes
     void updateDateTime();
 
@@ -27,6 +28,7 @@ signals:
 
 public slots:
     void set24HourFormat(const bool value);
+    void setShowSeconds(const bool value);
 
 protected:
     QSize sizeHint() const override;
@@ -42,6 +44,7 @@ private:
 
 private:
     bool m_24HourFormat;
+    bool m_showSeconds;
     QStringList m_lines;
     QSize m_lastHint;
 };

@@ -40,6 +40,7 @@
 DatetimeWidget::DatetimeWidget(QWidget *parent)
     : QWidget(parent)
     , m_24HourFormat(true)
+    , m_showSeconds(false)
     , m_lineCount(0)
     , m_v23Width(0)
 {
@@ -61,6 +62,23 @@ void DatetimeWidget::set24HourFormat(const bool value)
     // 自动失效)，否则面板拿到的仍是旧的条目尺寸
     updateGeometry();
 
+    if (isVisible()) {
+        emit requestUpdateGeometry();
+    }
+}
+
+void DatetimeWidget::setShowSeconds(const bool value)
+{
+    if (m_showSeconds == value) {
+        return;
+    }
+
+    m_showSeconds = value;
+    m_cachedTime.clear();
+    update();
+    updateGeometry();
+
+    // 显示秒后时间文字变宽，需要通知面板重新计算条目尺寸
     if (isVisible()) {
         emit requestUpdateGeometry();
     }
@@ -166,7 +184,8 @@ QStringList DatetimeWidget::textLinesFor(const QFont &font) const
     const Dock::Position position = qApp->property(PROP_POSITION).value<Dock::Position>();
     const QDateTime current = QDateTime::currentDateTime();
     // 按当前语言环境取实际渲染的文字，保证宽度测量准确
-    const QString timeText = current.toString(m_24HourFormat ? "hh:mm" : "hh:mm AP");
+    const QString timeFormat = m_showSeconds ? "hh:mm:ss" : "hh:mm";
+    const QString timeText = current.toString(m_24HourFormat ? timeFormat : timeFormat + " AP");
     const QString dateText = current.toString("yyyy/MM/dd");
 
     QStringList lines;
@@ -186,7 +205,7 @@ QStringList DatetimeWidget::textLinesFor(const QFont &font) const
         if (m_24HourFormat || textFits(timeText, font))
             lines << timeText;
         else
-            lines << current.toString("hh:mm") << current.toString("AP");
+            lines << current.toString(timeFormat) << current.toString("AP");
         return lines;
     }
 
@@ -194,7 +213,7 @@ QStringList DatetimeWidget::textLinesFor(const QFont &font) const
     if (m_24HourFormat || textFits(timeText, font))
         lines << timeText;
     else
-        lines << current.toString("hh:mm") << current.toString("AP");
+        lines << current.toString(timeFormat) << current.toString("AP");
 
     if (textFits(dateText, font))
         lines << dateText;
@@ -389,7 +408,8 @@ QFont DatetimeWidget::v23DateFont() const
 
 QString DatetimeWidget::v23TimeText() const
 {
-    return QDateTime::currentDateTime().toString(m_24HourFormat ? "hh:mm" : "hh:mm AP");
+    const QString timeFormat = m_showSeconds ? "hh:mm:ss" : "hh:mm";
+    return QDateTime::currentDateTime().toString(m_24HourFormat ? timeFormat : timeFormat + " AP");
 }
 
 QString DatetimeWidget::v23DateText() const

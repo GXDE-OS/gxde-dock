@@ -17,6 +17,7 @@
 // same keys as the built-in datetime plugin
 #define PLUGIN_STATE_KEY "enable"
 #define TIME_FORMAT_KEY "24HourFormat"
+#define SHOW_SECONDS_KEY "ShowSeconds"
 
 V23DatetimePlugin::V23DatetimePlugin(QObject *parent)
     : QObject(parent)
@@ -54,6 +55,7 @@ void V23DatetimePlugin::loadPlugin()
 
     m_centralWidget = new V23DatetimeWidget;
     m_centralWidget->set24HourFormat(m_proxyInter->getValue(this, TIME_FORMAT_KEY, true).toBool());
+    m_centralWidget->setShowSeconds(m_proxyInter->getValue(this, SHOW_SECONDS_KEY, false).toBool());
 
     m_calendarPopup = new V23CalendarWidget;
 
@@ -142,6 +144,15 @@ const QString V23DatetimePlugin::itemContextMenu(const QString &itemKey)
     settings["isActive"] = true;
     items.push_back(settings);
 
+    QMap<QString, QVariant> seconds;
+    seconds["itemId"] = "seconds";
+    if (m_centralWidget->isShowSeconds())
+        seconds["itemText"] = tr("Hide Seconds");
+    else
+        seconds["itemText"] = tr("Show Seconds");
+    seconds["isActive"] = true;
+    items.push_back(seconds);
+
     QMap<QString, QVariant> open;
     open["itemId"] = "open";
     open["itemText"] = tr("Time Settings");
@@ -177,6 +188,11 @@ void V23DatetimePlugin::invokedMenuItem(const QString &itemKey, const QString &m
             .call();
     } else if (menuId == "calendar") {
         raiseCalendar();
+    } else if (menuId == "seconds") {
+        const bool value = m_proxyInter->getValue(this, SHOW_SECONDS_KEY, false).toBool();
+        m_proxyInter->saveValue(this, SHOW_SECONDS_KEY, !value);
+        m_centralWidget->setShowSeconds(!value);
+        updateCurrentTimeString();
     } else if (menuId == "settings") {
         const bool value = m_proxyInter->getValue(this, TIME_FORMAT_KEY, true).toBool();
         m_proxyInter->saveValue(this, TIME_FORMAT_KEY, !value);
@@ -195,8 +211,10 @@ void V23DatetimePlugin::positionChanged(const Dock::Position position)
 
 void V23DatetimePlugin::pluginSettingsChanged()
 {
-    if (m_centralWidget)
+    if (m_centralWidget) {
         m_centralWidget->set24HourFormat(m_proxyInter->getValue(this, TIME_FORMAT_KEY, true).toBool());
+        m_centralWidget->setShowSeconds(m_proxyInter->getValue(this, SHOW_SECONDS_KEY, false).toBool());
+    }
 
     refreshPluginItemsVisible();
 }

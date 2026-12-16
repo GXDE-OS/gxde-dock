@@ -14,6 +14,7 @@
 V23DatetimeWidget::V23DatetimeWidget(QWidget *parent)
     : QWidget(parent)
     , m_24HourFormat(true)
+    , m_showSeconds(false)
 {
     m_lines = lines();
 }
@@ -24,6 +25,15 @@ void V23DatetimeWidget::set24HourFormat(const bool value)
         return;
 
     m_24HourFormat = value;
+    updateDateTime();
+}
+
+void V23DatetimeWidget::setShowSeconds(const bool value)
+{
+    if (m_showSeconds == value)
+        return;
+
+    m_showSeconds = value;
     updateDateTime();
 }
 
@@ -77,9 +87,10 @@ QFont V23DatetimeWidget::dateFont() const
 QStringList V23DatetimeWidget::lines() const
 {
     const QDateTime current = QDateTime::currentDateTime();
+    const QString timeFormat = m_showSeconds ? "hh:mm:ss" : "hh:mm";
 
     if (horizontal()) {
-        QStringList result { current.toString(m_24HourFormat ? "hh:mm" : "hh:mm AP") };
+        QStringList result { current.toString(m_24HourFormat ? timeFormat : timeFormat + " AP") };
         if (twoRows())
             result << current.toString("yyyy/MM/dd");
         return result;
@@ -87,9 +98,9 @@ QStringList V23DatetimeWidget::lines() const
 
     // the dock is narrow: AM/PM gets its own row, the year is dropped
     // ("hh" is only 12-hour in a format that also contains "AP")
-    QStringList result { current.toString("hh:mm") };
+    QStringList result { current.toString(timeFormat) };
     if (!m_24HourFormat) {
-        result.first() = current.toString("hh:mm AP").section(' ', 0, 0);
+        result.first() = current.toString(timeFormat + " AP").section(' ', 0, 0);
         result << current.toString("AP");
     }
     result << current.toString("MM/dd");

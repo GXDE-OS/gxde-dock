@@ -33,12 +33,14 @@ public:
     explicit DatetimeWidget(QWidget *parent = 0);
 
     bool is24HourFormat() const { return m_24HourFormat; }
+    bool isShowSeconds() const { return m_showSeconds; }
 
 signals:
     void requestUpdateGeometry() const;
 
 public slots:
     void set24HourFormat(const bool value);
+    void setShowSeconds(const bool value);
 
 private:
     QSize sizeHint() const;
@@ -73,6 +75,7 @@ private:
     QPixmap m_cachedIcon;
     QString m_cachedTime;
     bool m_24HourFormat;
+    bool m_showSeconds;
     int m_lineCount;
     int m_v23Width;
     QFont m_font;
