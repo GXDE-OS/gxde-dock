@@ -99,7 +99,8 @@ public:
     DBusMenuImporter *q;
 
     QDBusAbstractInterface *m_interface;
-    QMenu *m_menu;
+    // 菜单可能先于 importer 被外部销毁，必须用 QPointer 跟踪
+    QPointer<QMenu> m_menu;
     typedef QMap<int, QPointer<QAction> > ActionForId;
     ActionForId m_actionForId;
     QSignalMapper m_mapper;
@@ -399,7 +400,9 @@ DBusMenuImporter::~DBusMenuImporter()
     // Do not use "delete d->m_menu": even if we are being deleted we should
     // leave enough time for the menu to finish what it was doing, for example
     // if it was being displayed.
-    d->m_menu->deleteLater();
+    if (d->m_menu) {
+        d->m_menu->deleteLater();
+    }
     delete d;
 }
 

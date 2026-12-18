@@ -100,22 +100,32 @@
 <context>
     <name>DatetimePlugin</name>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="43"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="45"/>
         <source>Datetime</source>
         <translation>তারিখ ও সময়</translation>
     </message>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="155"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="164"/>
         <source>12 Hour Time</source>
         <translation>12 ঘন্টা সময়</translation>
     </message>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="157"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="166"/>
         <source>24 Hour Time</source>
         <translation>24 ঘন্টা সময়</translation>
     </message>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="163"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="175"/>
+        <source>Hide Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="177"/>
+        <source>Show Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="184"/>
         <source>Time Settings</source>
         <translation>সময় সেটিংস</translation>
     </message>
@@ -141,24 +151,20 @@
 <context>
     <name>DialogManager</name>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="97"/>
         <source>Are you sure you want to empty %1 items?</source>
-        <translation>আপনি কি নিশ্চিত যে আপনি %1 আইটেমগুলো মোছে ফেলতে চান?</translation>
+        <translation type="vanished">আপনি কি নিশ্চিত যে আপনি %1 আইটেমগুলো মোছে ফেলতে চান?</translation>
     </message>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="104"/>
         <source>Cancel</source>
-        <translation>বাতিল করুন</translation>
+        <translation type="vanished">বাতিল করুন</translation>
     </message>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="104"/>
         <source>Delete</source>
-        <translation>মুছে ফেলুন</translation>
+        <translation type="vanished">মুছে ফেলুন</translation>
     </message>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="124"/>
         <source>This action cannot be restored</source>
-        <translation>এই কাজটি পুনরুদ্ধার করা যাবে না</translation>
+        <translation type="vanished">এই কাজটি পুনরুদ্ধার করা যাবে না</translation>
     </message>
 </context>
 <context>
@@ -195,181 +201,181 @@
 <context>
     <name>DockSettings</name>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="204"/>
+        <location filename="../frame/util/docksettings.cpp" line="206"/>
         <source>Fashion Mode</source>
         <translation>ফ্যাশন মোড</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="205"/>
+        <location filename="../frame/util/docksettings.cpp" line="207"/>
         <source>Efficient Mode</source>
         <translation>দক্ষ মোড</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="219"/>
+        <location filename="../frame/util/docksettings.cpp" line="221"/>
         <source>Top</source>
         <translation>শীর্ষ</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="220"/>
+        <location filename="../frame/util/docksettings.cpp" line="222"/>
         <source>Bottom</source>
         <translation>তলা</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="221"/>
+        <location filename="../frame/util/docksettings.cpp" line="223"/>
         <source>Left</source>
         <translation>বাম</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="222"/>
+        <location filename="../frame/util/docksettings.cpp" line="224"/>
         <source>Right</source>
         <translation>ডান</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="216"/>
-        <location filename="../frame/util/docksettings.cpp" line="223"/>
+        <location filename="../frame/util/docksettings.cpp" line="218"/>
+        <location filename="../frame/util/docksettings.cpp" line="225"/>
         <source>Large</source>
         <translation>বড়</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="206"/>
+        <location filename="../frame/util/docksettings.cpp" line="208"/>
         <source>Deepin V23 Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="207"/>
+        <location filename="../frame/util/docksettings.cpp" line="209"/>
         <source>Follow System Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="208"/>
+        <location filename="../frame/util/docksettings.cpp" line="210"/>
         <source>Force Dark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="209"/>
+        <location filename="../frame/util/docksettings.cpp" line="211"/>
         <source>Force Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="210"/>
-        <location filename="../frame/util/docksettings.cpp" line="741"/>
+        <location filename="../frame/util/docksettings.cpp" line="212"/>
+        <location filename="../frame/util/docksettings.cpp" line="761"/>
         <source>Align Left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="211"/>
+        <location filename="../frame/util/docksettings.cpp" line="213"/>
         <source>Align Center</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="212"/>
+        <location filename="../frame/util/docksettings.cpp" line="214"/>
         <source>Deepin V20 Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="213"/>
+        <location filename="../frame/util/docksettings.cpp" line="215"/>
         <source>Single Capsule</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="214"/>
+        <location filename="../frame/util/docksettings.cpp" line="216"/>
         <source>Multiple Capsules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="215"/>
+        <location filename="../frame/util/docksettings.cpp" line="217"/>
         <source>Disable Margin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="217"/>
-        <location filename="../frame/util/docksettings.cpp" line="224"/>
+        <location filename="../frame/util/docksettings.cpp" line="219"/>
+        <location filename="../frame/util/docksettings.cpp" line="226"/>
         <source>Medium</source>
         <translation>মধ্যম</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="218"/>
-        <location filename="../frame/util/docksettings.cpp" line="225"/>
+        <location filename="../frame/util/docksettings.cpp" line="220"/>
+        <location filename="../frame/util/docksettings.cpp" line="227"/>
         <source>Small</source>
         <translation>ছোট</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="226"/>
+        <location filename="../frame/util/docksettings.cpp" line="228"/>
         <source>Keep Shown</source>
         <translation>দেখিয়ে রাখুন</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="227"/>
+        <location filename="../frame/util/docksettings.cpp" line="229"/>
         <source>Keep Hidden</source>
         <translation>লুকিয়ে রাখুন</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="228"/>
+        <location filename="../frame/util/docksettings.cpp" line="230"/>
         <source>Smart Hide</source>
         <translation>স্মার্টভাবে লুকান</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="231"/>
+        <location filename="../frame/util/docksettings.cpp" line="233"/>
         <source>Global Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="301"/>
+        <location filename="../frame/util/docksettings.cpp" line="303"/>
         <source>Mode</source>
         <translation>মোড</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="309"/>
+        <location filename="../frame/util/docksettings.cpp" line="311"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="315"/>
+        <location filename="../frame/util/docksettings.cpp" line="317"/>
         <source>Icon Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="323"/>
+        <location filename="../frame/util/docksettings.cpp" line="325"/>
         <source>Capsule Style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="330"/>
+        <location filename="../frame/util/docksettings.cpp" line="332"/>
         <source>Corner Radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="338"/>
+        <location filename="../frame/util/docksettings.cpp" line="340"/>
         <source>Location</source>
         <translation>অবস্থান</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="345"/>
+        <location filename="../frame/util/docksettings.cpp" line="347"/>
         <source>Size</source>
         <translation>সাইজ</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="352"/>
+        <location filename="../frame/util/docksettings.cpp" line="354"/>
         <source>Status</source>
         <translation>অবস্থা</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="356"/>
+        <location filename="../frame/util/docksettings.cpp" line="358"/>
         <source>Plugins</source>
         <translation>প্লাগইন সমূহ</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="741"/>
+        <location filename="../frame/util/docksettings.cpp" line="761"/>
         <source>Align Top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="229"/>
+        <location filename="../frame/util/docksettings.cpp" line="231"/>
         <source>System Monitor</source>
         <translation>সিস্টেম মনিটর</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="230"/>
+        <location filename="../frame/util/docksettings.cpp" line="232"/>
         <source>Window Split</source>
         <translation>উইন্ডো স্প্লিট</translation>
     </message>
@@ -377,7 +383,7 @@
 <context>
     <name>LauncherItem</name>
     <message>
-        <location filename="../frame/item/launcheritem.cpp" line="145"/>
+        <location filename="../frame/item/launcheritem.cpp" line="155"/>
         <source>Launcher</source>
         <translation>লঞ্চার</translation>
     </message>
@@ -437,27 +443,27 @@
 <context>
     <name>PermissionMonitorPlugin</name>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="65"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="66"/>
         <source>Permission Monitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="139"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="159"/>
         <source>Camera is being used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="140"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="160"/>
         <source>Microphone is being used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="146"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="166"/>
         <source>Camera is being used by %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="147"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="167"/>
         <source>Microphone is being used by %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -647,7 +653,7 @@
 <context>
     <name>TrayPlugin</name>
     <message>
-        <location filename="../plugins/tray/trayplugin.cpp" line="86"/>
+        <location filename="../plugins/tray/trayplugin.cpp" line="119"/>
         <source>System Tray</source>
         <translation>সিস্টেম ট্রে</translation>
     </message>
@@ -754,27 +760,37 @@
 <context>
     <name>V23DatetimePlugin</name>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="34"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="35"/>
         <source>Datetime</source>
         <translation type="unfinished">তারিখ ও সময়</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="139"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="141"/>
         <source>12 Hour Time</source>
         <translation type="unfinished">12 ঘন্টা সময়</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="141"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="143"/>
         <source>24 Hour Time</source>
         <translation type="unfinished">24 ঘন্টা সময়</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="147"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="150"/>
+        <source>Hide Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="152"/>
+        <source>Show Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="158"/>
         <source>Time Settings</source>
         <translation type="unfinished">সময় সেটিংস</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="153"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="164"/>
         <source>Open the calendar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1146,65 +1162,41 @@
     <name>pluginSettingDialog</name>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="17"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="130"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="130"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="130"/>
         <source>系统监控插件设置</source>
         <translation>সিস্টেম নিরীক্ষণ প্লাগইন সেটিংস</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="41"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="132"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="132"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="132"/>
         <source>只显示网速</source>
         <translation>ইন্টারনেট গতির মাত্র দেখান</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="48"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="133"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="133"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="133"/>
         <source>只显示CPU、内存</source>
         <translation>সिर्फ সিপিইউ এবং মেমোরি দেখান</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="55"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="134"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="134"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="134"/>
         <source>显示CP&amp;U、内存和网速</source>
         <translation>সিপি এবং ইউ, মেমরি এবং নেটওয়ার্ক স্পিড দেখান</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="79"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="137"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="137"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="137"/>
         <source>行高：</source>
         <translation>লাইন উচ্চতা:</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="89"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="138"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="138"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="138"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="26"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="131"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="131"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="131"/>
         <source>显示内容设置</source>
         <translation>কন্টেন্ট সেটিং দেখান</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="62"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="135"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="135"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="135"/>
         <source>显示CPU、内存、网速、
 电池和CPU温度</source>
         <translation>সিপিইউ, র‌্যাম, নেটওয়ার্ক স্পিড,

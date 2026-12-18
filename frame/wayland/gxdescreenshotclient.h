@@ -74,6 +74,8 @@ private:
     wl_registry *m_registry = nullptr;
     gxde_screenshot_manager_v1 *m_manager = nullptr;
     kywc_toplevel_manager_v1 *m_toplevelManager = nullptr;
+    uint32_t m_managerName = 0;
+    uint32_t m_toplevelManagerName = 0;
     bool m_inited = false;
 
     struct ToplevelInfo

@@ -100,22 +100,32 @@
 <context>
     <name>DatetimePlugin</name>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="43"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="45"/>
         <source>Datetime</source>
         <translation>ئۇچۇر</translation>
     </message>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="155"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="164"/>
         <source>12 Hour Time</source>
         <translation>12 سائەتلىك واقت</translation>
     </message>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="157"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="166"/>
         <source>24 Hour Time</source>
         <translation>24 سائەتلىك واقت</translation>
     </message>
     <message>
-        <location filename="../plugins/datetime/datetimeplugin.cpp" line="163"/>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="175"/>
+        <source>Hide Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="177"/>
+        <source>Show Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/datetime/datetimeplugin.cpp" line="184"/>
         <source>Time Settings</source>
         <translation>ۋاقىت تەڭشىكى</translation>
     </message>
@@ -141,24 +151,20 @@
 <context>
     <name>DialogManager</name>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="97"/>
         <source>Are you sure you want to empty %1 items?</source>
-        <translation>ئەم %1 نەمۇنەلەرنى تەڭشەتمەكچىمەن، رەھمەتسىز؟</translation>
+        <translation type="vanished">ئەم %1 نەمۇنەلەرنى تەڭشەتمەكچىمەن، رەھمەتسىز؟</translation>
     </message>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="104"/>
         <source>Cancel</source>
-        <translation>بىكار قىلىش</translation>
+        <translation type="vanished">بىكار قىلىش</translation>
     </message>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="104"/>
         <source>Delete</source>
-        <translation>ئۆچۈرۈش</translation>
+        <translation type="vanished">ئۆچۈرۈش</translation>
     </message>
     <message>
-        <location filename="../plugins/trash/popupcontrolwidget.cpp" line="124"/>
         <source>This action cannot be restored</source>
-        <translation>بۇ ئەمەل قايتالمايدۇ</translation>
+        <translation type="vanished">بۇ ئەمەل قايتالمايدۇ</translation>
     </message>
 </context>
 <context>
@@ -195,181 +201,181 @@
 <context>
     <name>DockSettings</name>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="204"/>
+        <location filename="../frame/util/docksettings.cpp" line="206"/>
         <source>Fashion Mode</source>
         <translation>مۇدەل</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="205"/>
+        <location filename="../frame/util/docksettings.cpp" line="207"/>
         <source>Efficient Mode</source>
         <translation>ئەۋەتلىك رەژىم</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="219"/>
+        <location filename="../frame/util/docksettings.cpp" line="221"/>
         <source>Top</source>
         <translation>ئۇچ</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="220"/>
+        <location filename="../frame/util/docksettings.cpp" line="222"/>
         <source>Bottom</source>
         <translation>پەتۈك</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="221"/>
+        <location filename="../frame/util/docksettings.cpp" line="223"/>
         <source>Left</source>
         <translation>چوق</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="222"/>
+        <location filename="../frame/util/docksettings.cpp" line="224"/>
         <source>Right</source>
         <translation>ئۇچۇر</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="216"/>
-        <location filename="../frame/util/docksettings.cpp" line="223"/>
+        <location filename="../frame/util/docksettings.cpp" line="218"/>
+        <location filename="../frame/util/docksettings.cpp" line="225"/>
         <source>Large</source>
         <translation>يەككىن</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="206"/>
+        <location filename="../frame/util/docksettings.cpp" line="208"/>
         <source>Deepin V23 Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="207"/>
+        <location filename="../frame/util/docksettings.cpp" line="209"/>
         <source>Follow System Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="208"/>
+        <location filename="../frame/util/docksettings.cpp" line="210"/>
         <source>Force Dark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="209"/>
+        <location filename="../frame/util/docksettings.cpp" line="211"/>
         <source>Force Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="210"/>
-        <location filename="../frame/util/docksettings.cpp" line="741"/>
+        <location filename="../frame/util/docksettings.cpp" line="212"/>
+        <location filename="../frame/util/docksettings.cpp" line="761"/>
         <source>Align Left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="211"/>
+        <location filename="../frame/util/docksettings.cpp" line="213"/>
         <source>Align Center</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="212"/>
+        <location filename="../frame/util/docksettings.cpp" line="214"/>
         <source>Deepin V20 Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="213"/>
+        <location filename="../frame/util/docksettings.cpp" line="215"/>
         <source>Single Capsule</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="214"/>
+        <location filename="../frame/util/docksettings.cpp" line="216"/>
         <source>Multiple Capsules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="215"/>
+        <location filename="../frame/util/docksettings.cpp" line="217"/>
         <source>Disable Margin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="217"/>
-        <location filename="../frame/util/docksettings.cpp" line="224"/>
+        <location filename="../frame/util/docksettings.cpp" line="219"/>
+        <location filename="../frame/util/docksettings.cpp" line="226"/>
         <source>Medium</source>
         <translation>ئوتتۇرىدا</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="218"/>
-        <location filename="../frame/util/docksettings.cpp" line="225"/>
+        <location filename="../frame/util/docksettings.cpp" line="220"/>
+        <location filename="../frame/util/docksettings.cpp" line="227"/>
         <source>Small</source>
         <translation>ئۇچۇق</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="226"/>
+        <location filename="../frame/util/docksettings.cpp" line="228"/>
         <source>Keep Shown</source>
         <translation>ئەكىشىپ قىلىڭ</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="227"/>
+        <location filename="../frame/util/docksettings.cpp" line="229"/>
         <source>Keep Hidden</source>
         <translation>يۇپتۇر</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="228"/>
+        <location filename="../frame/util/docksettings.cpp" line="230"/>
         <source>Smart Hide</source>
         <translation>ئەلەملىك ياشىرۇش</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="231"/>
+        <location filename="../frame/util/docksettings.cpp" line="233"/>
         <source>Global Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="301"/>
+        <location filename="../frame/util/docksettings.cpp" line="303"/>
         <source>Mode</source>
         <translation>ھالىتى</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="309"/>
+        <location filename="../frame/util/docksettings.cpp" line="311"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="315"/>
+        <location filename="../frame/util/docksettings.cpp" line="317"/>
         <source>Icon Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="323"/>
+        <location filename="../frame/util/docksettings.cpp" line="325"/>
         <source>Capsule Style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="330"/>
+        <location filename="../frame/util/docksettings.cpp" line="332"/>
         <source>Corner Radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="338"/>
+        <location filename="../frame/util/docksettings.cpp" line="340"/>
         <source>Location</source>
         <translation>ئۇرۇن</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="345"/>
+        <location filename="../frame/util/docksettings.cpp" line="347"/>
         <source>Size</source>
         <translation>چوڭلۇقى</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="352"/>
+        <location filename="../frame/util/docksettings.cpp" line="354"/>
         <source>Status</source>
         <translation>ئەھەۋەت</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="356"/>
+        <location filename="../frame/util/docksettings.cpp" line="358"/>
         <source>Plugins</source>
         <translation>پلاگىنلار</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="741"/>
+        <location filename="../frame/util/docksettings.cpp" line="761"/>
         <source>Align Top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="229"/>
+        <location filename="../frame/util/docksettings.cpp" line="231"/>
         <source>System Monitor</source>
         <translation>ئەيىستەم مۇنىتۇر</translation>
     </message>
     <message>
-        <location filename="../frame/util/docksettings.cpp" line="230"/>
+        <location filename="../frame/util/docksettings.cpp" line="232"/>
         <source>Window Split</source>
         <translation>پەنجرە بۆلەك</translation>
     </message>
@@ -377,7 +383,7 @@
 <context>
     <name>LauncherItem</name>
     <message>
-        <location filename="../frame/item/launcheritem.cpp" line="145"/>
+        <location filename="../frame/item/launcheritem.cpp" line="155"/>
         <source>Launcher</source>
         <translation>ئۈستەليۈزى</translation>
     </message>
@@ -433,27 +439,27 @@
 <context>
     <name>PermissionMonitorPlugin</name>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="65"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="66"/>
         <source>Permission Monitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="139"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="159"/>
         <source>Camera is being used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="140"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="160"/>
         <source>Microphone is being used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="146"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="166"/>
         <source>Camera is being used by %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="147"/>
+        <location filename="../plugins/permission-monitor/permissionmonitorplugin.cpp" line="167"/>
         <source>Microphone is being used by %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -623,7 +629,7 @@
 <context>
     <name>TrayPlugin</name>
     <message>
-        <location filename="../plugins/tray/trayplugin.cpp" line="86"/>
+        <location filename="../plugins/tray/trayplugin.cpp" line="119"/>
         <source>System Tray</source>
         <translation>ئۇچۇر تەرەزى</translation>
     </message>
@@ -730,27 +736,37 @@
 <context>
     <name>V23DatetimePlugin</name>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="34"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="35"/>
         <source>Datetime</source>
         <translation type="unfinished">ئۇچۇر</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="139"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="141"/>
         <source>12 Hour Time</source>
         <translation type="unfinished">12 سائەتلىك واقت</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="141"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="143"/>
         <source>24 Hour Time</source>
         <translation type="unfinished">24 سائەتلىك واقت</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="147"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="150"/>
+        <source>Hide Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="152"/>
+        <source>Show Seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="158"/>
         <source>Time Settings</source>
         <translation type="unfinished">ۋاقىت تەڭشىكى</translation>
     </message>
     <message>
-        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="153"/>
+        <location filename="../plugins/v23/datetime/v23datetimeplugin.cpp" line="164"/>
         <source>Open the calendar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1124,65 +1140,41 @@
     <name>pluginSettingDialog</name>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="17"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="130"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="130"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="130"/>
         <source>系统监控插件设置</source>
         <translation>ئۇچۇر سەنەتى كۆرۈش قۇرغۇچى سەتىلەش</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="41"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="132"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="132"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="132"/>
         <source>只显示网速</source>
         <translation>ئەنەت قۇچۇر</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="48"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="133"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="133"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="133"/>
         <source>只显示CPU、内存</source>
         <translation>ئۇچۇن CPU، يادىغەت</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="55"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="134"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="134"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="134"/>
         <source>显示CP&amp;U、内存和网速</source>
         <translation>ئەپىكىلىش CP&amp;U، خاتىرە وە تەلەپەت</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="79"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="137"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="137"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="137"/>
         <source>行高：</source>
         <translation>ئەرەكلىك</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="89"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="138"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="138"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="138"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="26"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="131"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="131"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="131"/>
         <source>显示内容设置</source>
         <translation>ئۇچۇر قۇرغۇچى</translation>
     </message>
     <message>
         <location filename="../plugins/dde-sys-monitor-plugin/pluginsettingdialog.ui" line="62"/>
-        <location filename="../build/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="135"/>
-        <location filename="../build/unknown_b17c65-Debug/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="135"/>
-        <location filename="../obj-x86_64-linux-gnu/plugins/dde-sys-monitor-plugin/sys_monitor_autogen/include/ui_pluginsettingdialog.h" line="135"/>
         <source>显示CPU、内存、网速、
 电池和CPU温度</source>
         <translation>ئۇچۇرۇم، يادرو، تەڭشەك، تەلەپ، باتارىيەتە ئەمەل قىلىش

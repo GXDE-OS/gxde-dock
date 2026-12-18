@@ -280,8 +280,8 @@ void SNITrayWidget::initMenu()
     qDebug() << "using sni service path:" << m_dbusService << "menu path:" << sniMenuPath;
 
     if (m_menu) {
+        // 菜单归 DBusMenuImporter 所有，由其析构函数负责销毁
         m_menu->hide();
-        m_menu->deleteLater();
         m_menu = nullptr;
     }
     if (m_dbusMenuImporter) {

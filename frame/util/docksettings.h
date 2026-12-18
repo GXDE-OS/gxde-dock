@@ -46,6 +46,8 @@
 DWIDGET_USE_NAMESPACE
 
 class QGSettings;
+class QDBusServiceWatcher;
+class QTimer;
 class QScreen;
 class QWidget;
 
@@ -140,6 +142,7 @@ private slots:
     void updateForbidPostions();
     void onOpacityChanged(const double value);
     void onFashionTraySizeChanged(const QSize &traySize);
+    void resyncFromDaemon();
 
 private:
     DockSettings(QWidget *parent = 0);
@@ -242,6 +245,8 @@ private:
     QGSettings *m_dockGsettings;
     QGSettings *m_appearanceGsettings;
     bool m_daemonAvailable;
+    QDBusServiceWatcher *m_daemonWatcher = nullptr;
+    QTimer *m_daemonResyncTimer = nullptr;
     DRegionMonitor *m_menuRegionMonitor = nullptr;
 };
 

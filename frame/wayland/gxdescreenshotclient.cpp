@@ -364,12 +364,14 @@ bool GxdeScreenshotClient::available() const
 
 void GxdeScreenshotClient::bindScreenshotManager(wl_registry *registry, uint32_t name)
 {
+    m_managerName = name;
     m_manager = static_cast<gxde_screenshot_manager_v1 *>(
         wl_registry_bind(registry, name, &gxde_screenshot_manager_v1_interface, 1));
 }
 
 void GxdeScreenshotClient::bindToplevelManager(wl_registry *registry, uint32_t name)
 {
+    m_toplevelManagerName = name;
     m_toplevelManager = static_cast<kywc_toplevel_manager_v1 *>(
         wl_registry_bind(registry, name, &kywc_toplevel_manager_v1_interface, 1));
     kywc_toplevel_manager_v1_add_listener(m_toplevelManager, &toplevelManagerListener, this);
@@ -377,14 +379,17 @@ void GxdeScreenshotClient::bindToplevelManager(wl_registry *registry, uint32_t n
 
 void GxdeScreenshotClient::handleGlobalRemove(uint32_t name)
 {
-    Q_UNUSED(name);
-    // 保守处理：global 被移除后清空 manager，让调用方回退旧路径
-    if (m_manager) {
+    // global_remove 会针对任意 global 触发（例如拔掉显示器时的 wl_output），
+    // 只处理我们自己绑定的 global。
+    if (m_manager && name == m_managerName) {
         gxde_screenshot_manager_v1_destroy(m_manager);
         m_manager = nullptr;
     }
-    if (m_toplevelManager) {
-        kywc_toplevel_manager_v1_destroy(m_toplevelManager);
+    if (m_toplevelManager && name == m_toplevelManagerName) {
+        // 该接口没有析构请求，直接销毁本地 proxy 的话合成器仍会为它分配
+        // toplevel 对象，导致两端对象 ID 错位、连接被断开。
+        // 必须先 stop，等 finished 事件到达后再销毁。
+        kywc_toplevel_manager_v1_stop(m_toplevelManager);
         m_toplevelManager = nullptr;
     }
 }

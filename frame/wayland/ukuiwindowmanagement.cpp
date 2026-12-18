@@ -35,10 +35,11 @@ struct ToplevelUserData
 };
 
 // kywc_toplevel 事件回调（只关心 app_id 与 closed，其余为占位）
-static void toplevelHandleClosed(void *data, struct kywc_toplevel_v1 *)
+static void toplevelHandleClosed(void *data, struct kywc_toplevel_v1 *toplevel)
 {
     auto *ud = static_cast<ToplevelUserData *>(data);
     ud->self->removeToplevel(ud->uuid);
+    kywc_toplevel_v1_destroy(toplevel);
     delete ud;
 }
 

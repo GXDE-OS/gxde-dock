@@ -34,6 +34,8 @@
 #include <QGSettings>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
+#include <QDBusServiceWatcher>
+#include <QTimer>
 
 #include <DApplication>
 #include <DGuiApplicationHelper>
@@ -380,6 +382,24 @@ DockSettings::DockSettings(QWidget *parent)
     connect(m_dockInter, &DBusDock::HideModeChanged, this, &DockSettings::hideModeChanged, Qt::QueuedConnection);
     connect(m_dockInter, &DBusDock::HideStateChanged, this, &DockSettings::hideStateChanged);
     connect(m_dockInter, &DBusDock::ServiceRestarted, this, &DockSettings::resetFrontendGeometry);
+
+    // 启动时读到的位置/大小/模式来自 daemon。daemon 是 D-Bus 按需启动的,
+    // 若此时它还没就绪(或被拉起后立即退出),属性读取会失败并落到默认值 0,
+    // 即「顶部 + 图标大小 0」,任务栏变成屏幕顶部一条细线。daemon 之后正常
+    // 起来时这些值并没有"变化",不会发 PropertiesChanged,前端会一直卡在错误
+    // 状态。因此在 daemon 重新出现后主动重读一遍配置。
+    m_daemonResyncTimer = new QTimer(this);
+    m_daemonResyncTimer->setSingleShot(true);
+    m_daemonResyncTimer->setInterval(500);
+    connect(m_daemonResyncTimer, &QTimer::timeout,
+            this, &DockSettings::resyncFromDaemon);
+    m_daemonWatcher = new QDBusServiceWatcher(dockDBusService(),
+        QDBusConnection::sessionBus(),
+        QDBusServiceWatcher::WatchForRegistration, this);
+    connect(m_daemonWatcher, &QDBusServiceWatcher::serviceRegistered,
+            m_daemonResyncTimer, qOverload<>(&QTimer::start));
+    connect(m_dockInter, &DBusDock::ServiceStarted,
+            m_daemonResyncTimer, qOverload<>(&QTimer::start));
     connect(m_dockInter, &DBusDock::OpacityChanged, this, &DockSettings::onOpacityChanged);
 
     // WindowSplit 变更后由 DockItemController 立即重建图标，
@@ -1134,6 +1154,22 @@ void DockSettings::primaryScreenChanged()
     updateForbidPostions();
 
     emit dataChanged();
+}
+
+void DockSettings::resyncFromDaemon()
+{
+    if (!m_daemonAvailable)
+        return;
+
+    qInfo() << "(Dock) dock daemon available, resyncing dock settings";
+
+    // 各处理函数都会与当前状态比较,未变化的项不会产生多余动作
+    onPositionChanged();
+    onDisplayModeChanged();
+    hideModeChanged();
+    hideStateChanged();
+    onOpacityChanged(currentOpacity());
+    iconSizeChanged();
 }
 
 void DockSettings::resetFrontendGeometry()
