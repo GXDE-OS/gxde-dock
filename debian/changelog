@@ -1,3 +1,10 @@
+gxde-dock (6.0.51) UNRELEASED; urgency=medium
+
+  * 修复Wayland切换X11后dock不显示的问题
+  * 修复Wayland下右键托盘图标导致Dock闪退的问题
+
+ -- CharOfString <root@charofstring.cc>  Fri, 18 Dec 2026 14:19:58 -0600
+
 gxde-dock (6.0.50) UNRELEASED; urgency=medium
 
   [ shenmo ]
