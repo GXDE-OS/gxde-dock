@@ -85,25 +85,13 @@ const QString OnboardPlugin::itemCommand(const QString &itemKey)
 {
     Q_UNUSED(itemKey);
 
-    if (QFile::exists("/usr/bin/kylin-virtual-keyboard")) {
-        // 如果存在麒麟虚拟键盘，则默认使用该键盘
-        return QString("dbus-send --print-reply --dest=org.fcitx.Fcitx5 /virtualkeyboard org.fcitx.Fcitx.VirtualKeyboard1.ToggleVirtualKeyboard");
-    }
-    return QString("dbus-send --print-reply --dest=org.onboard.Onboard /org/onboard/Onboard/Keyboard org.onboard.Onboard.Keyboard.ToggleVisible");
+    return QString("dbus-send --print-reply --dest=org.fcitx.Fcitx5 /virtualkeyboard org.fcitx.Fcitx.VirtualKeyboard1.ToggleVirtualKeyboard");
 }
 
 const QString OnboardPlugin::itemContextMenu(const QString &itemKey)
 {
-    QList<QVariant> items;
-
-    QMap<QString, QVariant> onboardSettings;
-    onboardSettings["itemId"] = "onboard-settings";
-    onboardSettings["itemText"] = tr("Settings");
-    onboardSettings["isActive"] = !QFile::exists("/usr/bin/kylin-virtual-keyboard");
-    items.push_back(onboardSettings);
-
     QMap<QString, QVariant> menu;
-    menu["items"] = items;
+    menu["items"] = QList<QVariant>();
     menu["checkableMenu"] = false;
     menu["singleCheck"] = false;
 
@@ -113,10 +101,9 @@ const QString OnboardPlugin::itemContextMenu(const QString &itemKey)
 void OnboardPlugin::invokedMenuItem(const QString &itemKey, const QString &menuId, const bool checked)
 {
     Q_UNUSED(itemKey)
+    Q_UNUSED(menuId)
     Q_UNUSED(checked)
 
-    if (menuId == "onboard-settings")
-        QProcess::startDetached("onboard-settings");
 }
 
 void OnboardPlugin::displayModeChanged(const Dock::DisplayMode displayMode)

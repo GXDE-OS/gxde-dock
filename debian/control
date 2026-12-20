@@ -34,6 +34,7 @@ Homepage: https://www.gxde.top/
 Package: gxde-dock
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, libgxde-network-utils-qt6 (>= 6.0.1), deepin-menu, layer-shell-qt, qt6-wayland, gxde-sni-server
+Recommends: gxde-dock-onboard-plugin
 Breaks: gxde-wlcom (<< 2.2.0-gxde1)
 Conflicts:
  dde-workspace (<< 2.90.5),
@@ -66,7 +67,6 @@ Architecture: any
 Provides: dde-dock-onboard-plugin
 Conflicts: dde-dock-onboard-plugin (>> 5.0.1-3)
 Replaces: ddde-dock-onboard-plugin
-Depends: ${shlibs:Depends}, ${misc:Depends}, onboard
-Recommends: kylin-virtual-keyboard
+Depends: ${shlibs:Depends}, ${misc:Depends}, kylin-virtual-keyboard
 Description: deepin desktop-environment - dock plugin
  Deepin desktop environment - dock plugin for onboard

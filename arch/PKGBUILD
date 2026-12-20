@@ -1,7 +1,7 @@
 # Maintainer: CharOfString <root@charofstring.cc>
 pkgbase=gxde-dock
 pkgname=('gxde-dock' 'gxde-dock-onboard-plugin')
-pkgver=6.0.51
+pkgver=6.0.52
 pkgrel=1
 pkgdesc='GXDE dock'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ package_gxde-dock() {
 
 package_gxde-dock-onboard-plugin() {
   pkgdesc='GXDE dock on-screen keyboard plugin'
-  depends=("gxde-dock=$pkgver-$pkgrel" 'onboard' 'dtk2widget-qt6' 'gxde-dtk6core' 'qt6-base'
+  depends=("gxde-dock=$pkgver-$pkgrel" 'kylin-virtual-keyboard' 'dtk2widget-qt6' 'gxde-dtk6core' 'qt6-base'
            'libgcc' 'libstdc++' 'glibc')
   provides=("gxde-dock-onboard-plugin-git=$pkgver")
   conflicts=('gxde-dock-onboard-plugin-git')
