@@ -8,6 +8,13 @@ gxde-dock (6.0.51) UNRELEASED; urgency=medium
 gxde-dock (6.0.50) UNRELEASED; urgency=medium
 
   [ shenmo ]
+  * Remove the onboard plugin recommendation from the dock.
+
+ -- shenmo <shenmo@spark-app.store>  Sun, 20 Dec 2026 19:50:00 +0800
+
+gxde-dock (6.0.49) UNRELEASED; urgency=medium
+
+  [ shenmo ]
   * 修复网络插件悬停提示未国际化的问题：从 Qt6 网络库的安装路径加载翻译
 
   [ gfdgd_xi ]
