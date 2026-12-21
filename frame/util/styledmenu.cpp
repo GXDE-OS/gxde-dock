@@ -67,20 +67,12 @@ StyledMenu::StyledMenu(const QString &styleName, QWidget *parent)
 
 void StyledMenu::updateStyle()
 {
-    QStyle *style = nullptr;
-    if (Dock::isV23Mode()) {
-        const bool light = Dock::isV23Light();
-        V23MenuStyle *current = qobject_cast<V23MenuStyle *>(m_style);
-        if (current && current->isLight() == light)
-            return;
-        style = new V23MenuStyle(light);
-    } else {
-        if (m_style && !qobject_cast<V23MenuStyle *>(m_style))
-            return;
-        style = QStyleFactory::create(m_styleName);
-    }
+    // 所有显示模式（时尚/高效/V20/V23）的右键菜单统一使用 DTK2 默认菜单样式
+    // (ddark2/dlight2)，V20/V23 模式不再套用 V23MenuStyle。
+    if (m_style)
+        return;
 
-    QStyle *old = m_style;
+    QStyle *style = QStyleFactory::create(m_styleName);
     if (style) {
         style->setParent(this);
         m_style = style;
@@ -88,10 +80,7 @@ void StyledMenu::updateStyle()
         m_style = QApplication::style();
     }
     setStyle(m_style);
-    setProperty("_d_menu_radius", qobject_cast<V23MenuStyle *>(m_style) ? kV23CornerRadius : kCornerRadius);
-
-    if (old && old != m_style && old->parent() == this)
-        old->deleteLater();
+    setProperty("_d_menu_radius", kCornerRadius);
 }
 
 void StyledMenu::updateStyles(QMenu *menu)
