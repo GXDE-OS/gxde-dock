@@ -1,3 +1,14 @@
+gxde-dock (6.0.53) UNRELEASED; urgency=medium
+
+  [ shenmo ]
+  * 修复高效模式下插件条目尺寸临时变化触发时间插件反复请求更新，导致
+    任务栏每 100ms 重排、占用较高单核 CPU 的问题
+
+  [ gfdgd_xi ]
+  * 统一所有显示模式的右键菜单为 DTK2 默认样式
+
+ -- shenmo <shenmo@spark-app.store>  Sun, 27 Dec 2026 22:21:00 +0800
+
 gxde-dock (6.0.52) UNRELEASED; urgency=medium
 
   [ shenmo ]
