@@ -793,15 +793,20 @@ void MainPanel::adjustItemSize()
                 } else if (pluginItem->pluginSizePolicy() ==
                            PluginsItemInterface::PluginSizePolicy::Custom) {
                     QSize size = item->sizeHint();
-
-                    if (m_position == Dock::Top || m_position == Dock::Bottom) {
+                    const bool horizontal = m_position == Dock::Top || m_position == Dock::Bottom;
+                    if (!size.isValid()) {
+                        // A plugin may leave an empty wrapper item behind when
+                        // its content is unavailable. Never feed an invalid
+                        // size into setFixedSize().
+                        size = QSize(0, 0);
+                    } else if (horizontal) {
                         size.setWidth(size.width() + 5);  // 避免显示不全
-                        item->setFixedHeight(itemSize.height());
-                    }
-                    else {
+                    } else {
                         size.setHeight(size.height() + 5);  // 避免显示不全
-                        item->setFixedWidth(itemSize.width());
                     }
+                    // Apply the final size directly: an intermediate resize
+                    // can trigger resize-driven plugin updates and repeated
+                    // panel layout passes.
                     item->setFixedSize(size);
                     totalWidth += size.width();
                     totalHeight += size.height();
@@ -816,12 +821,20 @@ void MainPanel::adjustItemSize()
             }
             else
             {
-                const QSize size = item->sizeHint();
-                item->setFixedSize(size);
-                if (m_position == Dock::Top || m_position == Dock::Bottom)
-                    item->setFixedHeight(itemSize.height());
-                else
-                    item->setFixedWidth(itemSize.width());
+                QSize size = item->sizeHint();
+                if (!size.isValid())
+                    size = QSize(0, 0);
+                const bool horizontal = m_position == Dock::Top || m_position == Dock::Bottom;
+                const QSize finalSize(horizontal ? size.width() : itemSize.width(),
+                                      horizontal ? itemSize.height() : size.height());
+                // Set the final cross-axis size in the same call. The previous
+                // code called setFixedSize(sizeHint()) and then forced the
+                // height/width. For a top/bottom dock that briefly resized
+                // DatetimeWidget below its 40px "small panel" threshold; its
+                // resizeEvent() then flipped the line count and emitted
+                // requestUpdateGeometry(), re-arming the 100ms item-adjust
+                // timer for the same transient resize again and again.
+                item->setFixedSize(finalSize);
                 totalWidth += size.width();
                 totalHeight += size.height();
             }
