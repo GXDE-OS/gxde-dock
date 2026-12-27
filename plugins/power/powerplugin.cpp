@@ -21,6 +21,7 @@
 
 #include <QUrl>
 #include "powerplugin.h"
+#include "batteryhealth.h"
 #include "dbus/dbusaccount.h"
 
 #include <QIcon>
@@ -67,6 +68,7 @@ QWidget *PowerPlugin::itemTipsWidget(const QString &itemKey)
     }
 
     m_tipsLabel->setObjectName(itemKey);
+    requestBatteryHealth();
 
     refreshTipsData();
 
@@ -195,6 +197,13 @@ void PowerPlugin::loadPlugin()
     connect(m_systemPowerInter, &SystemPowerInter::BatteryTimeToFullChanged, this, &PowerPlugin::refreshTipsData);
 
     connect(m_powerInter, &DBusPower::BatteryPercentageChanged, this, &PowerPlugin::updateBatteryVisible);
+    const auto batteriesChanged = [this] {
+        m_batteryHealth.clear();
+        requestBatteryHealth();
+    };
+    connect(m_systemPowerInter, &SystemPowerInter::BatteryAdded, this, batteriesChanged);
+    connect(m_systemPowerInter, &SystemPowerInter::BatteryRemoved, this, batteriesChanged);
+    requestBatteryHealth();
 
     updateBatteryVisible();
 }
@@ -212,87 +221,44 @@ void PowerPlugin::refreshPluginItemsVisible()
     }
 }
 
-int PowerPlugin::getBatteryHealth()
+void PowerPlugin::requestBatteryHealth()
 {
-    // 尝试使用upower命令获取 - 优先使用battery_BAT0
-    QProcess process;
-    process.start("upower", QStringList() << "-i" << "/org/freedesktop/UPower/devices/battery_BAT0");
-    process.waitForFinished(1000);
-    
-    if (process.exitCode() == 0) {
-        QString output = process.readAllStandardOutput();
-        
-        // 直接搜索capacity字符串
-        int capacityIndex = output.indexOf("capacity:");
-        if (capacityIndex != -1) {
-            QString capacityLine = output.mid(capacityIndex).split("\n").first();
-            QRegularExpression rx("(\\d+)%");
-            QRegularExpressionMatch match = rx.match(capacityLine);
-            if (match.hasMatch()) {
-                return match.captured(1).toInt();
-            }
+    // Ignore late replies from a previous set of batteries after hotplug.
+    const auto request = ++m_healthRequest;
+    auto *list = new QDBusPendingCallWatcher(m_systemPowerInter->GetBatteries(), this);
+    connect(list, &QDBusPendingCallWatcher::finished, this, [this, request](QDBusPendingCallWatcher *call) {
+        call->deleteLater();
+        if (request != m_healthRequest)
+            return;
+
+        QDBusPendingReply<QList<QDBusObjectPath>> reply = *call;
+        if (reply.isError() || reply.value().isEmpty()) {
+            m_batteryHealth.clear();
+            refreshTipsData();
+            return;
         }
-    }
-    
-    // 尝试从系统文件获取电池健康度
-    QDir batteryDir("/sys/class/power_supply");
-    QStringList batteryNames = batteryDir.entryList(QStringList() << "BAT*");
-    
-    if (!batteryNames.isEmpty()) {
-        QString batteryPath = batteryDir.absolutePath() + "/" + batteryNames.first();
-        
-        // 读取设计容量和当前满电容量
-        QFile designFile(batteryPath + "/charge_full_design");
-        QFile fullFile(batteryPath + "/charge_full");
-        
-        if (designFile.open(QIODevice::ReadOnly) && fullFile.open(QIODevice::ReadOnly)) {
-            bool ok1, ok2;
-            int designCapacity = designFile.readAll().trimmed().toInt(&ok1);
-            int fullCapacity = fullFile.readAll().trimmed().toInt(&ok2);
-            
-            if (ok1 && ok2 && designCapacity > 0) {
-                int health = static_cast<int>((static_cast<double>(fullCapacity) / designCapacity) * 100);
-                return qMin(100, qMax(0, health));
-            }
+
+        const auto paths = reply.value();
+        auto results = QSharedPointer<QList<QVariantMap>>::create();
+        for (const auto &path : paths) {
+            auto message = QDBusMessage::createMethodCall(m_systemPowerInter->service(), path.path(),
+                                                         "org.freedesktop.DBus.Properties", "GetAll");
+            message << QStringLiteral("com.deepin.system.Power.Battery");
+            auto *read = new QDBusPendingCallWatcher(m_systemPowerInter->connection().asyncCall(message), this);
+            connect(read, &QDBusPendingCallWatcher::finished, this,
+                    [this, request, results, count = paths.size()](QDBusPendingCallWatcher *result) {
+                result->deleteLater();
+                if (request != m_healthRequest)
+                    return;
+                QDBusPendingReply<QVariantMap> data = *result;
+                results->append(data.isError() ? QVariantMap{} : data.value());
+                if (results->size() == count) {
+                    m_batteryHealth = BatteryHealth::percentage(*results);
+                    refreshTipsData();
+                }
+            });
         }
-        
-        // 尝试读取能量容量
-        QFile energyFullFile(batteryPath + "/energy_full");
-        QFile energyFullDesignFile(batteryPath + "/energy_full_design");
-        
-        if (energyFullFile.open(QIODevice::ReadOnly) && energyFullDesignFile.open(QIODevice::ReadOnly)) {
-            bool ok1, ok2;
-            double energyFull = energyFullFile.readAll().trimmed().toDouble(&ok1);
-            double energyFullDesign = energyFullDesignFile.readAll().trimmed().toDouble(&ok2);
-            
-            if (ok1 && ok2 && energyFullDesign > 0) {
-                int health = static_cast<int>((energyFull / energyFullDesign) * 100);
-                return qMin(100, qMax(0, health));
-            }
-        }
-    }
-    
-    // 尝试使用DisplayDevice
-    process.start("upower", QStringList() << "-i" << "/org/freedesktop/UPower/devices/DisplayDevice");
-    process.waitForFinished(1000);
-    
-    if (process.exitCode() == 0) {
-        QString output = process.readAllStandardOutput();
-        
-        // 直接搜索capacity字符串
-        int capacityIndex = output.indexOf("capacity:");
-        if (capacityIndex != -1) {
-            QString capacityLine = output.mid(capacityIndex).split("\n").first();
-            QRegularExpression rx("(\\d+)%");
-            QRegularExpressionMatch match = rx.match(capacityLine);
-            if (match.hasMatch()) {
-                return match.captured(1).toInt();
-            }
-        }
-    }
-    
-    // 如果无法获取，返回默认值
-    return 0;
+    });
 }
 
 void PowerPlugin::refreshTipsData()
@@ -303,8 +269,7 @@ void PowerPlugin::refreshTipsData()
     const QString value = QString("%1%").arg(std::round(percentage));
     const int batteryState = m_powerInter->batteryState()["Display"];
 
-    // 获取电池健康度
-    int healthPercentage = getBatteryHealth();
+    const QString healthPercentage = m_batteryHealth.isEmpty() ? QStringLiteral("—") : m_batteryHealth;
 
     if (m_powerInter->onBattery()) {
         qulonglong timeToEmpty = m_systemPowerInter->batteryTimeToEmpty();
