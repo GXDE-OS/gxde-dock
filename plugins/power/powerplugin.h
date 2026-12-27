@@ -75,7 +75,7 @@ private:
     void loadPlugin();
     void refreshPluginItemsVisible();
     void refreshTipsData();
-    int getBatteryHealth();
+    void requestBatteryHealth();
 
 private:
     bool m_pluginLoaded;
@@ -83,6 +83,8 @@ private:
     PowerStatusWidget *m_powerStatusWidget;
     TipsWidget *m_tipsLabel;
 
+    QString m_batteryHealth;
+    quint64 m_healthRequest = 0;
     SystemPowerInter *m_systemPowerInter;
     DBusPower *m_powerInter;
 };
