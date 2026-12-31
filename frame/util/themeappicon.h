@@ -32,6 +32,7 @@ public:
     ~ThemeAppIcon();
 
     static const QPixmap getIcon(const QString iconName, const int size, const qreal ratio);
+    static void refreshThemeCache();
 };
 
 #endif // THEMEAPPICON_H

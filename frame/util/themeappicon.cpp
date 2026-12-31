@@ -38,6 +38,14 @@ ThemeAppIcon::~ThemeAppIcon()
 
 }
 
+void ThemeAppIcon::refreshThemeCache()
+{
+    // QIconLoader 把解析好的主题（包括 icon-theme.cache 的内容）缓存在进程全局的
+    // themeList 里。重新设置一次搜索路径会清空 themeList，下次查询才会重新读取，
+    // 否则只新建 QIconEngine 仍会复用旧的解析结果。
+    QIcon::setThemeSearchPaths(QIcon::themeSearchPaths());
+}
+
 const QPixmap ThemeAppIcon::getIcon(const QString iconName, const int size, const qreal ratio)
 {
     QPixmap pixmap;
@@ -80,7 +88,13 @@ const QPixmap ThemeAppIcon::getIcon(const QString iconName, const int size, cons
         }
 
         // load pixmap from Icon-Theme
-        const QIcon icon = QIcon::fromTheme(iconName, QIcon::fromTheme("application-x-desktop"));
+        QIcon icon = QIcon::fromTheme(iconName, QIcon::fromTheme("application-x-desktop"));
+        // 图标在主题中找不到时，QIconLoader 可能仍持有旧的 icon-theme.cache 解析结果；
+        // 清掉缓存后重试一次，让后安装的图标或更新过的主题缓存能够生效。
+        if (!iconName.isEmpty() && !iconName.contains('/') && !QIcon::hasThemeIcon(iconName)) {
+            refreshThemeCache();
+            icon = QIcon::fromTheme(iconName, QIcon::fromTheme("application-x-desktop"));
+        }
         const int fakeSize = std::max(48, s); // cannot use 16x16, cause 16x16 is label icon
         
         int srcSize = fakeSize;

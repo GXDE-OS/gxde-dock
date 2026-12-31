@@ -23,6 +23,7 @@
 #include "panel/mainpanel.h"
 #include "dbus/dockdbusnames.h"
 #include "item/appitem.h"
+#include "util/themeappicon.h"
 #include "util/utils.h"
 #include "util/menudismissmask.h"
 #include "wayland/layershellhelper.h"
@@ -1387,6 +1388,7 @@ void DockSettings::calculateWindowConfig()
 void DockSettings::gtkIconThemeChanged()
 {
     qDebug() << Q_FUNC_INFO;
+    ThemeAppIcon::refreshThemeCache();
     m_itemController->refershItemsIcon();
 }
 
